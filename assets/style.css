@@ -1,0 +1,391 @@
+/* ===== IMPORTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ===== GLOBAL ===== */
+* {
+    font-family: 'Inter', sans-serif !important;
+}
+
+.stApp {
+    background: linear-gradient(135deg, #0a0f1e 0%, #0d1117 50%, #111827 100%);
+    min-height: 100vh;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0d1117; }
+::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
+
+/* ===== HIDE DEFAULT STREAMLIT HEADER/FOOTER ===== */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+header { visibility: hidden; }
+
+/* ===== SIDEBAR ===== */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0d1117 0%, #161b22 100%) !important;
+    border-right: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+[data-testid="stSidebar"] * {
+    color: #e2e8f0 !important;
+}
+
+/* ===== MAIN TITLE BANNER ===== */
+.hero-banner {
+    background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(139,92,246,0.15));
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 24px;
+    padding: 40px 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(59,130,246,0.05) 0%, transparent 60%);
+    animation: pulse-bg 4s ease-in-out infinite;
+}
+
+@keyframes pulse-bg {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+}
+
+.hero-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    color: #94a3b8;
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin: 0;
+}
+
+.hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.35);
+    color: #93c5fd;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* ===== GLASS CARD ===== */
+.glass {
+    background: rgba(22, 27, 34, 0.85);
+    backdrop-filter: blur(16px);
+    border-radius: 20px;
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    margin-bottom: 20px;
+}
+
+/* ===== INPUT BOX ===== */
+.stTextInput > div > div > input {
+    background: rgba(22, 27, 34, 0.9) !important;
+    border: 1.5px solid rgba(59,130,246,0.3) !important;
+    border-radius: 14px !important;
+    color: #e2e8f0 !important;
+    font-size: 1rem !important;
+    padding: 14px 18px !important;
+    transition: all 0.3s ease !important;
+}
+
+.stTextInput > div > div > input:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15) !important;
+}
+
+.stTextInput > div > div > input::placeholder {
+    color: #475569 !important;
+}
+
+/* ===== BUTTONS ===== */
+.stButton > button {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 14px !important;
+    height: 52px !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 20px rgba(59,130,246,0.3) !important;
+    cursor: pointer !important;
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 30px rgba(59,130,246,0.45) !important;
+    filter: brightness(1.1) !important;
+}
+
+.stButton > button:active {
+    transform: translateY(0px) !important;
+}
+
+/* ===== SUGGESTION CHIP BUTTONS ===== */
+.suggestion-chip > .stButton > button {
+    background: rgba(30, 41, 59, 0.8) !important;
+    border: 1px solid rgba(59,130,246,0.25) !important;
+    color: #93c5fd !important;
+    height: 40px !important;
+    font-size: 0.85rem !important;
+    font-weight: 400 !important;
+    border-radius: 50px !important;
+    box-shadow: none !important;
+}
+
+.suggestion-chip > .stButton > button:hover {
+    background: rgba(59,130,246,0.2) !important;
+    border-color: #3b82f6 !important;
+    color: white !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(59,130,246,0.2) !important;
+}
+
+/* ===== AGENT CARD ===== */
+.agent-card {
+    background: linear-gradient(135deg, rgba(30,41,59,0.9), rgba(22,27,34,0.9));
+    border: 1px solid rgba(59,130,246,0.2);
+    border-left: 3px solid #3b82f6;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 8px 0;
+    font-size: 1rem;
+    color: #e2e8f0;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== PROGRESS BAR ===== */
+.stProgress > div > div > div {
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6) !important;
+    border-radius: 10px !important;
+}
+
+.stProgress > div > div {
+    background: rgba(30,41,59,0.6) !important;
+    border-radius: 10px !important;
+    height: 10px !important;
+}
+
+/* ===== REPORT BOX ===== */
+.report-box {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    padding: 32px;
+    border-radius: 20px;
+    color: #e2e8f0;
+    border: 1px solid rgba(59,130,246,0.2);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    line-height: 1.8;
+    font-size: 0.97rem;
+}
+
+/* ===== SUCCESS / WARNING / ERROR ===== */
+.stSuccess, [data-testid="stAlert"][data-baseweb="notification"] {
+    border-radius: 14px !important;
+    border-left: 4px solid #22c55e !important;
+}
+
+.stWarning {
+    border-radius: 14px !important;
+}
+
+/* ===== SECTION HEADER ===== */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0 16px 0;
+}
+
+.section-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #94a3b8;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(59,130,246,0.3), transparent);
+}
+
+/* ===== METRIC CARDS ===== */
+.metric-card {
+    background: linear-gradient(135deg, rgba(30,41,59,0.8), rgba(22,27,34,0.8));
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    transition: transform 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #60a5fa;
+}
+
+.metric-label {
+    font-size: 0.82rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+}
+
+/* ===== LOGIN PAGE ===== */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    background: rgba(22, 27, 34, 0.95);
+    border: 1px solid rgba(59,130,246,0.25);
+    border-radius: 24px;
+    padding: 48px 40px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+    backdrop-filter: blur(20px);
+}
+
+.login-logo {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 8px;
+}
+
+.login-title {
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-bottom: 4px;
+}
+
+.login-desc {
+    text-align: center;
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 32px;
+}
+
+/* ===== DIVIDER ===== */
+.stDivider {
+    border-color: rgba(255,255,255,0.08) !important;
+}
+
+/* ===== SPINNER ===== */
+.stSpinner > div {
+    border-top-color: #3b82f6 !important;
+}
+
+/* ===== SIDEBAR AGENT PILLS ===== */
+.agent-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(30,41,59,0.6);
+    border: 1px solid rgba(59,130,246,0.15);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin: 6px 0;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.agent-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 6px #22c55e;
+    flex-shrink: 0;
+}
+
+/* ===== DOWNLOAD BUTTON ===== */
+.stDownloadButton > button {
+    background: linear-gradient(135deg, #059669, #10b981) !important;
+    color: white !important;
+    border-radius: 14px !important;
+    height: 52px !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 20px rgba(16,185,129,0.3) !important;
+    border: none !important;
+}
+
+.stDownloadButton > button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 30px rgba(16,185,129,0.45) !important;
+    filter: brightness(1.1) !important;
+}
+
+/* ===== TOGGLE ===== */
+.stToggle label {
+    color: #94a3b8 !important;
+}
+
+/* ===== LIGHT MODE OVERRIDES ===== */
+.light-mode .stApp {
+    background: linear-gradient(135deg, #f0f4ff, #f8fafc) !important;
+}
+
+.light-mode .glass {
+    background: rgba(255,255,255,0.9) !important;
+    border-color: rgba(59,130,246,0.15) !important;
+    box-shadow: 0 4px 24px rgba(59,130,246,0.08) !important;
+}
+
+.light-mode .hero-title {
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}

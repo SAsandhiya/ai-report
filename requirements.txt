@@ -1,0 +1,10 @@
+streamlit
+langgraph
+langchain
+langchain-openai
+langchain-google-genai
+langchain-groq
+python-dotenv
+reportlab
+tavily-python
+langsmith
